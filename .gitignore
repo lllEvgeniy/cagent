@@ -1,0 +1,56 @@
+bin
+dist
+.task
+.DS_Store
+evals
+*.db
+/cagent
+.crush
+
+# agents
+agent.yaml
+vendor
+
+# Local environment files
+.env.local
+.claude/settings.local.json
+
+# Added for GitHub migration — do not commit secrets
+.env
+.env.*
+!.env.example
+*.pem
+id_rsa
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Added for GitHub migration — do not commit secrets
+.env
+.env.*
+!.env.example
+*.pem
+id_rsa
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Added for GitHub migration — do not commit secrets
+.env
+.env.*
+!.env.example
+*.pem
+id_rsa
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Added for GitHub migration — do not commit secrets
+.env
+.env.*
+!.env.example
+*.pem
+id_rsa
+*.tfstate
+*.tfstate.*
+crash.log

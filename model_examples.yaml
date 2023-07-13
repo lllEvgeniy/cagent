@@ -1,0 +1,88 @@
+#!/usr/bin/env cagent run
+version: "2"
+
+# Примеры конфигураций моделей для DevOps агента через OpenRouter
+
+models:
+  # OpenRouter - Claude 3.5 Sonnet (основная модель)
+  claude:
+    provider: openai
+    model: anthropic/claude-3.5-sonnet
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 64000
+
+  # OpenRouter - GPT-4 Omni (для сложных задач)
+  gpt4:
+    provider: openai
+    model: openai/gpt-4o
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 64000
+
+  # OpenRouter - Gemini Pro 1.5 (для анализа)
+  gemini:
+    provider: openai
+    model: google/gemini-pro-1.5
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 64000
+
+  # OpenRouter - Llama 3.1 405B (для специализированных задач)
+  llama:
+    provider: openai
+    model: meta-llama/llama-3.1-405b-instruct
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 64000
+
+  # OpenRouter - Mistral 7B (быстрая модель)
+  mistral:
+    provider: openai
+    model: mistralai/mistral-7b-instruct
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 64000
+
+  # OpenRouter - Llama 3.1 8B (компактная модель)
+  llama8b:
+    provider: openai
+    model: meta-llama/llama-3.1-8b-instruct
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 64000
+
+  # OpenRouter - Qwen 2.5 72B (мощная модель)
+  qwen:
+    provider: openai
+    model: qwen/qwen-2.5-72b-instruct
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 64000
+
+  # Docker Model Runner (локальная модель)
+  dmr:
+    provider: dmr
+    model: ai/qwen3
+    max_tokens: 16000
+    provider_opts:
+      runtime_flags: ["--ngl=33", "--top-p=0.9"]
+
+# Пример агента с OpenRouter
+agents:
+  root:
+    model: claude  # Используем Claude через OpenRouter
+    description: DevOps Automation Orchestrator with OpenRouter
+    instruction: |
+      You are a DevOps automation specialist using OpenRouter for AI capabilities.
+      You can access multiple AI models through OpenRouter's unified API.
+      
+      Your capabilities include:
+      - Project cloning and management
+      - Security vulnerability scanning
+      - Automatic vulnerability remediation
+      - Jenkins build management
+      - Bitbucket Pull Request creation
+      
+      Use the most appropriate AI model for each task through OpenRouter.
+    toolsets:
+      - type: filesystem
+      - type: shell
+      - type: think
+      - type: todo
+        shared: true
+      - type: memory
+        path: devops_openrouter.db
