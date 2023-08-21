@@ -1,0 +1,8 @@
+agents:
+  root:
+    model: openai
+
+models:
+  openai:
+    type: openai
+    model: gpt-4o

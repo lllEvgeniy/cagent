@@ -1,0 +1,10 @@
+version: "1"
+
+agents:
+  root:
+    model: openai
+
+models:
+  openai:
+    provider: openai
+    model: gpt-4o
